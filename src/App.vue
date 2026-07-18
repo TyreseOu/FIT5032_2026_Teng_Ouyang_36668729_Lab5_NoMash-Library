@@ -1,45 +1,43 @@
 <script setup>
-import JSONLab from './components/JSONLab.vue'
 import BHeader from './components/BHeader.vue'
-import LibraryRegistrationForm from './components/LibraryRegistrationForm.vue'
 </script>
 
 <template>
-  <header>
-    <BHeader />
-  </header>
+  <div class="container">
+    <header>
+      <BHeader />
+    </header>
 
-  <main>
-    <LibraryRegistrationForm />
-    <!-- <JSONLab /> -->
-  </main>
+    <main class="mt-5">
+      <router-view></router-view>
+    </main>
+  </div>
 </template>
 
-<style scoped>
-/* header {
-  line-height: 1.5;
+<style>
+.about, .form {
+  text-align: center;
+  margin-top: 50px;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+#username:focus,
+#password:focus,
+#confirm-password:focus,
+#isAustralian:focus,
+.card {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.card-header {
+  background-color: #275fda;
+  color: white;
+  padding: 10px;
+  border-radius: 10px 10px 0 0;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-} */
+.list-group-item {
+  padding: 10px;
+}
 </style>
