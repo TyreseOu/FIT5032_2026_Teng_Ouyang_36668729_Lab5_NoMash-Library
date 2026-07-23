@@ -3,7 +3,10 @@ import HomeView from '../views/HomeView.vue'
 import AboutView from '../views/AboutView.vue'
 import LoginView from '../views/LoginView.vue'
 import AccessDeniedView from '../views/AccessDeniedView.vue'
-import { isAuthenticated } from '../auth.js'
+import AdminView from '../views/AdminView.vue'
+import { currentRole, isAuthenticated } from '../auth.js'
+import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
+import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 
 const routes = [
   {
@@ -26,6 +29,22 @@ const routes = [
     path: '/access-denied',
     name: 'AccessDenied',
     component: AccessDeniedView
+  },
+  {
+    path: '/FireLogin',
+    name: 'FireLogin',
+    component: FirebaseSigninView
+  },
+  {
+    path: '/FireRegister',
+    name: 'FireRegister',
+    component: FirebaseRegisterView
+  },
+  {
+    path: '/admin',
+    name: 'Admin',
+    component: AdminView,
+    meta: { requiresAuth: true, requiresRole: 'admin' }
   }
 ]
 
@@ -37,6 +56,11 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   if (to.meta.requiresAuth && !isAuthenticated.value) {
     next({ name: 'AccessDenied' })
+    return
+  }
+  if (to.meta.requiresRole && currentRole.value !== to.meta.requiresRole) {
+    next({ name: 'AccessDenied' })
+    return
   } else {
     next()
   }

@@ -9,12 +9,16 @@
       <li class="nav-item" v-if="isAuthenticated">
         <router-link to="/about" class="nav-link" active-class="active">About</router-link>
       </li>
+      <li class="nav-item" v-if="isAuthenticated && currentRole === 'admin'">
+        <router-link to="/admin" class="nav-link" active-class="active">Admin</router-link>
+      </li>
     </ul>
 
     <div class="d-flex align-items-center">
       <template v-if="isAuthenticated">
         <span class="me-3 text-muted">
-          Logged in as <strong>admin</strong>
+          Logged in as <strong>{{ currentRole }}</strong
+          ><span v-if="currentUserEmail"> ({{ currentUserEmail }})</span>
         </span>
         <button class="btn btn-outline-danger btn-sm" @click="handleLogout">
           Logout
@@ -24,6 +28,12 @@
         <router-link to="/login" class="btn btn-primary btn-sm">
           Login
         </router-link>
+        <router-link to="/FireLogin" class="btn btn-primary btn-sm">
+          Firebase Login
+        </router-link>
+        <router-link to="/FireRegister" class="btn btn-outline-primary btn-sm ms-2">
+          Firebase Register
+        </router-link>
       </template>
     </div>
   </header>
@@ -31,11 +41,21 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { isAuthenticated, logout } from '../auth.js'
+import { getAuth, signOut } from 'firebase/auth'
+import { currentRole, currentUserEmail, isAuthenticated, logout } from '../auth.js'
 
 const router = useRouter()
 
-const handleLogout = () => {
+const handleLogout = async () => {
+  const auth = getAuth()
+  console.log('Before logout currentUser:', auth.currentUser)
+  if (auth.currentUser) {
+    try {
+      await signOut(auth)
+    } catch {
+    }
+  }
+  console.log('After logout currentUser:', auth.currentUser)
   logout()
   router.push({ name: 'Login' })
 }
