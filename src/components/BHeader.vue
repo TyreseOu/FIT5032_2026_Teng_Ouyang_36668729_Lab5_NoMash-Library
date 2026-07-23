@@ -6,6 +6,9 @@
           >Home (Week 5)</router-link
         >
       </li>
+      <li class="nav-item">
+        <router-link to="/addbook" class="nav-link" active-class="active">Add Book</router-link>
+      </li>
       <li class="nav-item" v-if="isAuthenticated">
         <router-link to="/about" class="nav-link" active-class="active">About</router-link>
       </li>
