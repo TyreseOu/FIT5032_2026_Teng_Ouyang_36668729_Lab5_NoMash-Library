@@ -9,12 +9,18 @@ import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import AddBookView from '@/views/AddBookView.vue'
 import GetBookCountView from '@/views/GetBookCountView.vue'
+import SellBookView from '@/views/SellBookView.vue'
 
 const routes = [
   {
     path: '/GetBookCount',
     name: 'GetBookCount',
     component: GetBookCountView
+  },
+  {
+    path: '/SellBook',
+    name: 'SellBook',
+    component: SellBookView
   },
   {
     path: '/',
