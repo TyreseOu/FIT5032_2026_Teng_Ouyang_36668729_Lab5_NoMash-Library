@@ -10,8 +10,20 @@ import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import AddBookView from '@/views/AddBookView.vue'
 import GetBookCountView from '@/views/GetBookCountView.vue'
 import SellBookView from '@/views/SellBookView.vue'
+import WeatherView from '@/views/WeatherView.vue'
+import CountBookAPI from '@/views/CountBookAPI.vue'
 
 const routes = [
+  {
+  path: '/GetAllBookAPI',
+  name: 'CountBookAPI',
+  component: CountBookAPI
+  },
+  {
+    path: '/WeatherCheck',
+    name: 'GetWeather',
+    component: WeatherView
+  },
   {
     path: '/GetBookCount',
     name: 'GetBookCount',
