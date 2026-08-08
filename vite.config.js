@@ -16,3 +16,9 @@ export default defineConfig({
     }
   }
 })
+
+module.exports = {
+  publicPath: process.env.NODE_ENV === 'production'
+    ? '/FIT5032_2026_Teng_Ouyang_36668729_Lab5_NoMash-Library/'
+    : '/'
+}
