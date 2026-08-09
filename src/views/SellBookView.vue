@@ -17,21 +17,26 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(stock, book) in currentStock" :key="book">
-            <td><strong>{{ book }}</strong></td>
-            <td :class="{ 'low-stock': stock < 3 }">{{ stock }}</td>
+          <tr v-for="(item, bookId) in currentStock" :key="bookId">
+            <td><strong>{{ typeof item === 'object' ? item.title : bookId }}</strong></td>
+            
+            <td :class="{ 'low-stock': (typeof item === 'object' ? item.stock : item) < 3 }">
+              {{ typeof item === 'object' ? item.stock : item }}
+            </td>
+            
             <td>$29.99</td>
+            
             <td>
               <button 
-                @click="sellBook(book, 1)" 
-                :disabled="stock < 1 || loading"
+                @click="sellBook(bookId, 1)" 
+                :disabled="(typeof item === 'object' ? item.stock : item) < 1 || loading"
                 class="btn-buy"
               >
                 Buy 1
               </button>
               <button 
-                @click="sellBook(book, 2)" 
-                :disabled="stock < 2 || loading"
+                @click="sellBook(bookId, 2)" 
+                :disabled="(typeof item === 'object' ? item.stock : item) < 2 || loading"
                 class="btn-buy"
               >
                 Buy 2
@@ -98,14 +103,14 @@
       <h2>All Books Stock Snapshot (After Transaction)</h2>
       <div class="snapshot-grid">
         <div 
-          v-for="(stock, book) in allBooksSnapshot" 
-          :key="book"
+          v-for="(item, bookId) in allBooksSnapshot" 
+          :key="bookId"
           class="snapshot-item"
-          :class="{ 'updated': book === lastTransaction?.book }"
+          :class="{ 'updated': bookId === lastTransaction?.bookId }"
         >
-          <span class="book-name">{{ book }}</span>
-          <span class="book-stock">{{ stock }}</span>
-          <span v-if="book === lastTransaction?.book" class="updated-tag">Updated</span>
+          <span class="book-name">{{ typeof item === 'object' ? item.title : bookId }}</span>
+          <span class="book-stock">{{ typeof item === 'object' ? item.stock : item }}</span>
+          <span v-if="bookId === lastTransaction?.bookId" class="updated-tag">Updated</span>
         </div>
       </div>
     </div>
@@ -119,33 +124,48 @@
 <script>
 import axios from 'axios';
 
-const SELL_URL = 'https://1309332115-hky7952vdi.ap-shanghai.tencentscf.com';
+const SELL_URL = 'https://1309332115-ljvvmvl9yx.ap-hongkong.tencentscf.com';
 
 export default {
   name: 'SellBookView',
   data() {
     return {
-      currentStock: {
-        'JavaScript高级程序设计': 10,
-        'Node.js实战': 8,
-        'CSS权威指南': 5,
-        '深入理解ES6': 6,
-        'Vue.js权威指南': 4
-      },
+      currentStock: {},  
       lastTransaction: null,
       lastInventory: null,
       allBooksSnapshot: null,
       loading: false
     };
   },
+  mounted() {
+    this.loadInventory(); 
+  },
   methods: {
-    async sellBook(book, quantity) {
+    async loadInventory() {
+      this.loading = true;
+      try {
+        const res = await axios.get(SELL_URL, { timeout: 10000 });
+        if (res.data.firebaseConnected === false) {
+          console.error('Firebase not connected:', res.data.error);
+          return;
+        }
+        if (res.data.inventory) {
+          this.currentStock = res.data.inventory;
+        }
+      } catch (error) {
+        console.error('Failed to load inventory:', error);
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    async sellBook(bookId, quantity) {
       this.loading = true;
       this.lastTransaction = null;
 
       try {
         const response = await axios.post(SELL_URL, {
-          book: book,
+          book: bookId,
           quantity: quantity
         }, {
           timeout: 10000

@@ -20,7 +20,6 @@
   </div>
 </template>
 
-
 <script>
 import axios from 'axios';
 
@@ -34,16 +33,9 @@ export default {
 
   methods: {
     async getBookCount() {
-      const books = [
-        { title: 'JavaScript高级程序设计' },
-        { title: 'Node.js实战' },
-        { title: 'CSS权威指南' }
-      ];
-
       try {
         const response = await axios.post(
-          'https://1309332115-ce2fcys5r2.ap-shanghai.tencentscf.com',
-          books  
+          'https://1309332115-e9shtk6k1h.ap-hongkong.tencentscf.com'
         );
 
         this.count = response.data.count;
